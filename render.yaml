@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: job-rec-backend
+    env: python
+    plan: free
+    rootDir: Backend
+    buildCommand: pip install -r requirements.txt && pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.6.0/en_core_web_sm-3.6.0.tar.gz
+    startCommand: gunicorn app:app
+    filter:
+      paths:
+        - "Backend/**"
+        - "templates/**"
+        - "render.yaml"
+        - ".python-version"
+        - "Backend/.python-version"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: MONGO_URI
+        sync: false
+        description: "Your MongoDB Atlas connection URI"
+      - key: DB_NAME
+        value: "jobrecdb"

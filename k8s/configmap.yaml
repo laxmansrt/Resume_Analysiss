@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jobrec-config
+  namespace: job-rec-system
+data:
+  DB_NAME: "jobrecdb"
+  PORT: "5002"
+  MPLBACKEND: "Agg"

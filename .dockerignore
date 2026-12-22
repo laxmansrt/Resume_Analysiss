@@ -1,0 +1,40 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+
+# Virtual Environments
+venv/
+**/venv/
+.venv/
+**/.venv/
+env/
+
+# Data & artifacts
+data/
+models/
+*.pkl
+*.joblib
+*.csv
+*.xlsx
+Backend/static/similarite.png
+
+# DevOps / CI / Docs (not needed in app image)
+k8s/
+.github/
+*.md
+docker-compose.yml
+Makefile
+
+# OS & Node
+node_modules/
+.DS_Store
+**/.DS_Store
+.env

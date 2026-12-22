@@ -1,0 +1,319 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div style="margin-bottom: 40px;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 38px; font-weight: 900; text-transform: uppercase; color: var(--dark); margin-bottom: 12px; display: inline-block; background-color: var(--yellow); padding: 6px 20px; border: var(--border-thick); box-shadow: var(--shadow-flat-sm);">
+            🎯 Your AI Job Matches
+        </h1>
+        <p style="color: #4b5563; font-size: 16px; font-weight: 700; max-width: 600px; margin: 12px auto 0;">
+            We've analyzed your resume and calculated compatibility scores across available career opportunities.
+        </p>
+    </div>
+
+    <!-- Statistics Grid -->
+    {% if stats %}
+    <div class="dashboard-grid">
+        <div class="stat-card-modern stat-total">
+            <div class="stat-card-header">
+                <span class="stat-card-title">Database Jobs</span>
+                <div class="stat-card-icon"><i class="fa-solid fa-database"></i></div>
+            </div>
+            <div class="stat-card-value">{{ stats.total_jobs }}</div>
+        </div>
+        <div class="stat-card-modern stat-matched">
+            <div class="stat-card-header">
+                <span class="stat-card-title">Matched Jobs</span>
+                <div class="stat-card-icon"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="stat-card-value" id="stats-matched-count">{{ stats.matched_jobs }}</div>
+        </div>
+        <div class="stat-card-modern stat-avg">
+            <div class="stat-card-header">
+                <span class="stat-card-title">Avg Compatibility</span>
+                <div class="stat-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            </div>
+            <div class="stat-card-value">{{ "%.1f" | format(stats.avg_similarity * 100) }}%</div>
+        </div>
+        <div class="stat-card-modern stat-best">
+            <div class="stat-card-header">
+                <span class="stat-card-title">Highest Match</span>
+                <div class="stat-card-icon"><i class="fa-solid fa-trophy"></i></div>
+            </div>
+            <div class="stat-card-value">{{ "%.1f" | format(stats.top_score * 100) }}%</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        
+        <!-- Left Side: Interactive Filters & Chart Analytics -->
+        <div style="display: flex; flex-direction: column; gap: 30px;">
+            
+            <!-- Filters Card -->
+            <div class="glass-card filters-card">
+                <h3 style="font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; color: var(--dark); display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-sliders" style="color: var(--dark)"></i> Search & Filter
+                </h3>
+                
+                <div class="filter-row">
+                    <!-- Search Input -->
+                    <div class="filter-control">
+                        <label for="search-input">Search Title, Company or Location</label>
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted)"></i>
+                            <input type="text" id="search-input" class="form-control-modern" placeholder="e.g. Software Engineer, London..." style="padding-left: 42px;">
+                        </div>
+                    </div>
+                    
+                    <!-- Range Slider for Match threshold -->
+                    <div class="filter-control">
+                        <label>Minimum Match Score</label>
+                        <div class="slider-container">
+                            <input type="range" id="threshold-slider" class="range-slider" min="0" max="100" value="5">
+                            <span class="slider-val" id="threshold-val">5%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Type Chips -->
+                    <div class="filter-control">
+                        <label>Filter by Job Type</label>
+                        <div class="chips-group" id="type-chips">
+                            <button type="button" class="chip active" data-type="all">All Types</button>
+                            <button type="button" class="chip" data-type="full-time">Full-time</button>
+                            <button type="button" class="chip" data-type="part-time">Part-time</button>
+                            <button type="button" class="chip" data-type="remote">Remote</button>
+                            <button type="button" class="chip" data-type="contract">Contract</button>
+                            <button type="button" class="chip" data-type="internship">Internship</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analytics Chart Card -->
+            <div class="glass-card chart-card">
+                <h3 style="font-size: 18px; font-weight: 900; text-transform: uppercase; color: var(--dark); display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-chart-column" style="color: var(--dark)"></i> Match Analysis Chart
+                </h3>
+                <p style="color: #4b5563; font-size: 13px; font-weight: 600; margin-top: 4px;">
+                    Visualization of the top 10 recommended job positions mapping your profile
+                </p>
+                <div class="chart-wrapper">
+                    <img src="{{ url_for('static', filename=similarity_image) }}" alt="Similarity Chart">
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Right Side: Job Matches Listings -->
+        <div class="jobs-section" style="margin-top: 0;">
+            <div class="jobs-header">
+                <h2>Recommended Positions</h2>
+                <div class="jobs-count" id="jobs-count-text">
+                    Showing <strong>{{ recommendations | length }}</strong> matching job(s)
+                </div>
+            </div>
+            
+            {% if recommendations %}
+                <div class="jobs-grid" id="jobs-grid">
+                    {% for job in recommendations %}
+                        {% set match_class = 'match-high' if job.similarity > 0.7 else 'match-medium' if job.similarity > 0.4 else 'match-low' %}
+                        
+                        <!-- Individual Job Card -->
+                        <div class="job-card-modern {{ match_class }}" 
+                             data-similarity="{{ job.similarity }}"
+                             data-title="{{ job.name | lower }}"
+                             data-company="{{ job.company | lower }}"
+                             data-location="{{ job.location | lower }}"
+                             data-type="{{ job.job_type | lower }}">
+                            
+                            <div>
+                                <div class="job-card-top">
+                                    <h3 class="job-card-title">{{ job.name }}</h3>
+                                    <span class="match-badge">
+                                        {{ "%.1f" | format(job.similarity * 100) }}% Match
+                                    </span>
+                                </div>
+
+                                <div class="job-card-company">
+                                    <i class="fa-regular fa-building"></i> {{ job.company }}
+                                </div>
+
+                                <div class="job-card-tags">
+                                    <span class="job-card-tag">
+                                        <i class="fa-solid fa-location-dot"></i> {{ job.location }}
+                                    </span>
+                                    <span class="job-card-tag">
+                                        <i class="fa-solid fa-briefcase"></i> {{ job.job_type }}
+                                    </span>
+                                    {% if job.salary != 'Not specified' %}
+                                    <span class="job-card-tag" style="background-color: #f0fdf4;">
+                                        <i class="fa-solid fa-coins"></i> {{ job.salary }}
+                                    </span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="job-card-progress">
+                                    <div class="job-card-progress-fill" style="width: {{ job.similarity * 100 }}%"></div>
+                                </div>
+
+                                <!-- Collapsible Description -->
+                                <div class="job-card-desc" id="desc-{{ loop.index }}">
+                                    {{ job.description }}
+                                </div>
+                                <button type="button" class="btn-apply" style="padding: 4px 10px; font-size: 11px; margin-bottom: 20px; border-radius: 4px;" onclick="toggleDescription('desc-{{ loop.index }}', this)">
+                                    <i class="fa-solid fa-angle-down"></i> Read More
+                                </button>
+                            </div>
+
+                            <div class="job-card-bottom">
+                                <span class="job-card-match-label">
+                                    Match Rank: 
+                                    <strong>
+                                        {% if job.similarity > 0.7 %} Excellent
+                                        {% elif job.similarity > 0.4 %} Good
+                                        {% else %} Fair
+                                        {% endif %}
+                                    </strong>
+                                </span>
+                                <a href="{{ job.link }}" target="_blank" class="btn-apply">
+                                    Apply Now <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    
+                    <!-- Dynamic Fallback Card if filtering removes all matches -->
+                    <div class="glass-card no-results-card" id="no-results-card" style="display: none;">
+                        <div class="no-results-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3>No matching jobs found</h3>
+                        <p>Adjust your search query or lower your minimum match score filter to see more options.</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="glass-card no-results-card">
+                    <div class="no-results-icon">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <h3>No Job Offers Found</h3>
+                    <p>We couldn't match any jobs with score above the threshold. Try uploading a different resume or check back later.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Expandable job description toggle
+    function toggleDescription(descId, button) {
+        const descEl = document.getElementById(descId);
+        if (descEl.classList.contains('expanded')) {
+            descEl.classList.remove('expanded');
+            button.innerHTML = '<i class="fa-solid fa-angle-down"></i> Read More';
+        } else {
+            descEl.classList.add('expanded');
+            button.innerHTML = '<i class="fa-solid fa-angle-up"></i> Read Less';
+        }
+    }
+
+    // Dynamic Search & Filtering System
+    const searchInput = document.getElementById('search-input');
+    const slider = document.getElementById('threshold-slider');
+    const sliderVal = document.getElementById('threshold-val');
+    const chipsGroup = document.getElementById('type-chips');
+    const jobsGrid = document.getElementById('jobs-grid');
+    const jobCards = document.querySelectorAll('.job-card-modern');
+    const countText = document.getElementById('jobs-count-text');
+    const noResults = document.getElementById('no-results-card');
+    const matchedCountKPI = document.getElementById('stats-matched-count');
+
+    let currentFilters = {
+        search: '',
+        threshold: 0.05,
+        jobType: 'all'
+    };
+
+    // Slider listener
+    slider.addEventListener('input', function() {
+        const val = parseInt(this.value);
+        sliderVal.textContent = val + '%';
+        currentFilters.threshold = val / 100;
+        applyFilters();
+    });
+
+    // Search input listener
+    searchInput.addEventListener('input', function() {
+        currentFilters.search = this.value.toLowerCase().trim();
+        applyFilters();
+    });
+
+    // Job type chips listener
+    chipsGroup.addEventListener('click', function(e) {
+        if (e.target.classList.contains('chip')) {
+            // Remove active class from all chips
+            chipsGroup.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            // Add active to current
+            e.target.classList.add('active');
+            
+            currentFilters.jobType = e.target.getAttribute('data-type');
+            applyFilters();
+        }
+    });
+
+    function applyFilters() {
+        if (!jobsGrid) return;
+        
+        let visibleCount = 0;
+        
+        jobCards.forEach(card => {
+            const similarity = parseFloat(card.getAttribute('data-similarity'));
+            const title = card.getAttribute('data-title');
+            const company = card.getAttribute('data-company');
+            const location = card.getAttribute('data-location');
+            const jobType = card.getAttribute('data-type');
+            
+            // 1. Check similarity threshold
+            const matchesThreshold = similarity >= currentFilters.threshold;
+            
+            // 2. Check search input matches title, company or location
+            const matchesSearch = currentFilters.search === '' || 
+                                  title.includes(currentFilters.search) || 
+                                  company.includes(currentFilters.search) || 
+                                  location.includes(currentFilters.search);
+            
+            // 3. Check job type filter
+            const matchesType = currentFilters.jobType === 'all' || 
+                                jobType === currentFilters.jobType || 
+                                jobType.includes(currentFilters.jobType);
+            
+            if (matchesThreshold && matchesSearch && matchesType) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        // Show/hide fallback message
+        if (visibleCount === 0) {
+            noResults.style.display = 'block';
+        } else {
+            noResults.style.display = 'none';
+        }
+        
+        // Update header count text
+        countText.innerHTML = `Showing <strong>${visibleCount}</strong> matching job(s)`;
+        
+        // Update KPI card count in real time
+        if (matchedCountKPI) {
+            matchedCountKPI.textContent = visibleCount;
+        }
+    }
+</script>
+{% endblock %}

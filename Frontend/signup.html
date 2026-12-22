@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Sign up for KiriGen Jobs and let our advanced NLP job matching system evaluate your resume, compare key skills, and highlight career pathways instantly.">
+    <meta name="keywords" content="kirigenjobs, KiriGen Jobs Sign Up, Create Account, NLP Job Finder, CV Analysis Registration, Job Recommendations Registration">
+    <meta name="author" content="KiriGen Tech">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="GSC_VERIFICATION_TOKEN_PLACEHOLDER">
+    
+    <!-- Favicon and Device Icons -->
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    
+    <title>JOBS - Create Account & Analyze Resume</title>
+    
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kirigenjob.vercel.app/signup">
+    <meta property="og:title" content="KiriGen Jobs - Create Account & Analyze Resume">
+    <meta property="og:description" content="Sign up for KiriGen Jobs and let our advanced NLP job matching system evaluate your resume, compare key skills, and highlight career pathways instantly.">
+    <meta property="og:image" content="https://kirigenjob.vercel.app/android-chrome-512x512.png">
+    <meta property="og:site_name" content="KiriGen Jobs">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://kirigenjob.vercel.app/signup">
+    <meta property="twitter:title" content="KiriGen Jobs - Create Account & Analyze Resume">
+    <meta property="twitter:description" content="Sign up for KiriGen Jobs and let our advanced NLP job matching system evaluate your resume, compare key skills, and highlight career pathways instantly.">
+    <meta property="twitter:image" content="https://kirigenjob.vercel.app/android-chrome-512x512.png">
+
+    <!-- Structured Data JSON-LD for Website -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "KiriGen Jobs",
+      "alternateName": "KiriGen Job Recommendation Dashboard",
+      "url": "https://kirigenjob.vercel.app/",
+      "description": "AI-powered job matching system featuring TF-IDF parsing and cosine similarity metrics."
+    }
+    </script>
+
+    <!-- Structured Data JSON-LD for Organization / Site Logo -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "KiriGen Jobs",
+      "url": "https://kirigenjob.vercel.app/",
+      "logo": "https://kirigenjob.vercel.app/android-chrome-512x512.png",
+      "sameAs": [
+        "https://github.com/kriss2012",
+        "https://www.linkedin.com/in/krishna-patil-kirigen"
+      ]
+    }
+    </script>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core Custom Stylesheet -->
+    <link rel="stylesheet" href="css/modern.css">
+</head>
+<body>
+
+    <!-- Ambient background gradient orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="app-header" role="banner">
+        <div class="header-container">
+            <a href="index.html" class="brand" id="brand-home-link">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <span>JOBS</span>
+            </a>
+            
+            <nav class="nav-links" role="navigation" aria-label="Main Navigation">
+                <a href="guide.html" class="nav-link" id="nav-guide-btn">SEO Guide</a>
+                <a href="index.html" class="nav-link" id="nav-login-btn">Login</a>
+                <a href="signup.html" class="nav-link active" id="nav-signup-btn">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main-content" role="main">
+        <div class="auth-wrapper" style="max-width: 500px;">
+            <div class="glass-card">
+                <div class="auth-header">
+                    <h2>Create JOBS Account</h2>
+                    <p>Sign up to analyze your resume and get immediate job matches</p>
+                </div>
+                
+                <!-- Error Alerts -->
+                <div id="error-alert" class="alert-error" style="display: none;" aria-live="polite">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="error-text">Email already exists</span>
+                </div>
+                
+                <form id="signup-form">
+                    <div class="form-actions-split" style="grid-template-columns: 1fr 1fr; margin-bottom: 0;">
+                        <div class="form-group">
+                            <label for="prenom">First Name</label>
+                            <input type="text" id="prenom" class="form-control-modern" name="prenom" placeholder="Jane" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom">Last Name</label>
+                            <input type="text" id="nom" class="form-control-modern" name="nom" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control-modern" name="email" placeholder="jane.doe@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control-modern" name="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <button type="submit" class="btn-primary-modern" id="signup-submit-btn">
+                            <i class="fa-solid fa-user-plus" style="margin-right: 8px;"></i> Register & Continue
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="form-footer-link">
+                    Already have an account? <a href="index.html">Log in here</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="app-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 JOBS. Powered by advanced NLP & Machine Learning. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script>
+        // Check authentication state on page load
+        if (localStorage.getItem('user')) {
+            window.location.href = 'upload.html';
+        }
+
+        // Helper to escape output strings to prevent XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.toString()
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorAlert = document.getElementById('error-alert');
+            const errorText = document.getElementById('error-text');
+            const submitBtn = document.getElementById('signup-submit-btn');
+
+            errorAlert.style.display = 'none';
+
+            // Show visual loader on the button
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right: 8px;"></i> Creating Account...';
+
+            try {
+                const response = await fetch(`${CONFIG.getApiUrl()}/api/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ prenom, nom, email, password })
+                });
+
+                const data = await response.json();
+                if (response.ok && data.status === 'success') {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'upload.html';
+                } else {
+                    errorText.textContent = escapeHtml(data.message || 'Signup failed. Please try again.');
+                    errorAlert.style.display = 'flex';
+                }
+            } catch (err) {
+                console.error(err);
+                errorText.textContent = 'Unable to connect to the backend server. Please try again.';
+                errorAlert.style.display = 'flex';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        });
+    </script>
+</body>
+</html>

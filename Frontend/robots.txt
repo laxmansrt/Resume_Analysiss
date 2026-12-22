@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /signup.html
+Allow: /guide.html
+Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /favicon-*.png
+Allow: /apple-touch-icon.png
+Allow: /android-chrome-*.png
+Disallow: /upload.html
+Disallow: /results.html
+
+Sitemap: https://kirigenjob.vercel.app/sitemap.xml

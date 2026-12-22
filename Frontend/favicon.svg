@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Hexagon background -->
+  <polygon points="32,4 57,18 57,46 32,60 7,46 7,18" fill="#0a1f44" stroke="#b8952a" stroke-width="2.5"/>
+  <!-- K letter -->
+  <text x="32" y="44" font-family="Arial, sans-serif" font-size="32" font-weight="900" fill="#ffffff" text-anchor="middle" dominant-baseline="auto">K</text>
+  <!-- Gold accent line -->
+  <line x1="22" y1="52" x2="42" y2="52" stroke="#b8952a" stroke-width="2" stroke-linecap="round"/>
+</svg>
